@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mequi-red: #DA291C;
+  --color-mequi-red-dark: #9B160D;
+  --color-mequi-red-deep: #6E0D07;
+  --color-mequi-yellow: #FFC72C;
+  --color-mequi-black: #151515;
+  --color-mequi-charcoal: #1E1E1E;
+  --color-mequi-cream: #FFF8E7;
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --mequi-red: #DA291C;
+  --mequi-red-dark: #9B160D;
+  --mequi-yellow: #FFC72C;
+  --mequi-black: #151515;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--mequi-black);
+  color: #FFFFFF;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--mequi-black);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Floating animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(-2.5deg);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.2s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* 3D perspective utility */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 1024px) {
+  .hero-product-image {
+    right: clamp(1vw, calc((62vw - 92svh) / 2 + 1vw), 10vw);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #151515;
+}
+::-webkit-scrollbar-thumb {
+  background: #DA291C;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFC72C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
